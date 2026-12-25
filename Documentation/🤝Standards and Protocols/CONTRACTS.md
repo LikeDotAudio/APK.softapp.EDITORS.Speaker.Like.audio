@@ -50,3 +50,23 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 |---|---|
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
 | Linkwitz-Riley and Butterworth crossovers | datasheet words |
+
+## Other contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| Save File | `<name>.speaker.json` and `<name>.speaker.ifc` | [`js/main.js:112`](../../js/main.js#L112) |
+| template keys | `nearfield2way`, `midfield3way`, `coaxial12`, `mainHorn`, `subwoofer15` | [`js/model/speaker.js:149`](../../js/model/speaker.js#L149) |
+| import rule | a file must have `cabinet` and `drivers` | [`js/model/speaker.js:341`](../../js/model/speaker.js#L341) |
+| clipboard | Copy Preset writes the preset JSON; on refusal it goes to the console | [`js/main.js:169`](../../js/main.js#L169) |
+| exports | `speakerStem`, `speakerTypeOf`, `speakerToIfc` | [`js/model/speakerIfc.js:48`](../../js/model/speakerIfc.js#L48) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, js/main.js, js/model/speaker.js, js/model/speakerIfc.js lines 1-106, scripts/vendor-ifc.mjs.
+
+Not read: the rest of js/model/speakerIfc.js, js/ui/*.js, index.html, css/app.css, package.json, tests/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
